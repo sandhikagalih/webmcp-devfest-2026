@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studi Kasus WebMCP · DevFest 2026</title>
+  <meta name="description" content="Dua studi kasus WebMCP dari talk Sandhika Galih di DevFest 2026: Ngopi Rek! (Surabaya) dan Jinggo, Bli! (Bali). Website yang bisa dipakai manusia dan dimengerti AI agent.">
+  <meta name="author" content="Sandhika Galih">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.82em%22 x=%22-4%22 font-size=%2282%22 font-family=%22monospace%22 font-weight=%22700%22 fill=%22%23fbbc04%22 stroke=%22%231e1e1e%22 stroke-width=%224%22%3E%7B%7D%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="landing.css">
+</head>
+<body>
+  <header class="atas">
+    <span class="lencana">
+      <span class="titik" aria-hidden="true"><i class="b"></i><i class="r"></i><i class="y"></i><i class="g"></i></span>
+      DevFest 2026 Indonesia
+    </span>
+    <nav class="tautan-atas" aria-label="Tautan">
+      <a href="https://github.com/sandhikagalih/webmcp-devfest-2026" target="_blank" rel="noopener">Kode di GitHub</a>
+      <a href="https://sandhikagalih.id" target="_blank" rel="noopener">sandhikagalih.id</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pembuka">
+      <h1>Studi Kasus <span class="kurung">{</span>WebMCP<span class="kurung">}</span></h1>
+      <p class="lead">
+        Satu pola, dua warung. Website yang tetap enak dipakai manusia, sekaligus dimengerti AI agent lewat WebMCP.
+        Tiap warung lahir dari talk Sandhika Galih di DevFest 2026, satu untuk tiap kota.
+      </p>
+    </section>
+
+    <section class="warung" aria-label="Pilih studi kasus">
+      <article class="kartu kartu-sby">
+        <a class="foto" href="ngopi-rek/" tabindex="-1" aria-hidden="true">
+          <img src="assets/ngopi-rek.jpg" alt="" width="800" height="640">
+        </a>
+        <div class="isi">
+          <p class="kota"><span class="pin" aria-hidden="true"></span>DevFest Surabaya 2026 · GDG Surabaya</p>
+          <h2><span class="kurung">{</span> Ngopi Rek! <span class="kurung">}</span></h2>
+          <p>
+            Studi kasus untuk talk <em>WebMCP 101: Making Your Website Agent-Ready</em>.
+            Agent meracik es kopi 3D langsung di halaman: minuman, ukuran, susu, gula, es, sampai topping boba.
+          </p>
+          <dl class="papan-tool">
+            <dt>Tool WebMCP</dt>
+            <dd><code>lihat_menu</code> <code>racik_kopi</code> <code>kosongkan_gelas</code> <code>checkout_pesanan</code></dd>
+            <dt>Tool MCP</dt>
+            <dd><code>lihat_menu</code> <code>pesan_kopi</code></dd>
+          </dl>
+          <div class="aksi">
+            <a class="tombol tombol-utama" href="ngopi-rek/">Buka Ngopi Rek!</a>
+            <a class="tombol" href="ngopi-rek/dapur.html" target="_blank" rel="noopener">Layar dapur</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="kartu kartu-bali">
+        <a class="foto" href="jinggo-bli/" tabindex="-1" aria-hidden="true">
+          <img src="assets/jinggo-bli.jpg" alt="" width="800" height="640">
+        </a>
+        <div class="isi">
+          <p class="kota"><span class="pin" aria-hidden="true"></span>DevFest Bali 2026 · GDG Bali</p>
+          <h2><span class="kurung">{</span> Jinggo, Bli! <span class="kurung">}</span></h2>
+          <p>
+            Studi kasus untuk talk <em>Intro to WebMCP: Building Websites That AI Agents Understand</em>.
+            Agent meracik nasi jinggo di atas daun pisang, lalu jinggonya dibungkus saat pembeli klik Pesan.
+          </p>
+          <dl class="papan-tool">
+            <dt>Tool WebMCP</dt>
+            <dd><code>lihat_menu</code> <code>racik_jinggo</code> <code>kosongkan_daun</code> <code>checkout_pesanan</code></dd>
+            <dt>Tool MCP</dt>
+            <dd><code>lihat_menu</code> <code>pesan_jinggo</code></dd>
+          </dl>
+          <div class="aksi">
+            <a class="tombol tombol-utama" href="jinggo-bli/">Buka Jinggo, Bli!</a>
+            <a class="tombol" href="jinggo-bli/dapur.html" target="_blank" rel="noopener">Layar dapur</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="ronde" aria-labelledby="judul-ronde">
+      <h2 id="judul-ronde">Satu pesanan, tiga cara</h2>
+      <p class="sub">Urutan demo di panggung. Pesanan dari ketiganya masuk ke layar dapur yang sama.</p>
+      <ol>
+        <li>
+          <h3>Manual</h3>
+          <p>Klik sendiri di website. Tombol-tombol ini memanggil fungsi yang nanti juga dipakai agent.</p>
+        </li>
+        <li>
+          <h3>MCP</h3>
+          <p>Pesan lewat Gemini CLI di terminal. Agent tidak melihat website, pesanan langsung masuk dapur.</p>
+        </li>
+        <li>
+          <h3>WebMCP</h3>
+          <p>Agent meracik di halaman yang sedang kamu buka. Form checkout ia isi, tapi tombol Pesan tetap kamu yang klik.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="jalankan" aria-labelledby="judul-jalankan">
+      <div>
+        <h2 id="judul-jalankan">Jalankan di laptop</h2>
+        <p>
+          Butuh Node.js 20+ dan Chrome terbaru. Satu server melayani kedua warung, dan satu API key dari
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> dipakai bareng.
+          Langkah lengkapnya ada di README.
+        </p>
+      </div>
+      <pre class="kode" aria-label="Perintah terminal"><code><span class="c"># sekali saja</span>
+git clone https://github.com/sandhikagalih/webmcp-devfest-2026.git
+cd webmcp-devfest-2026
+npm install
+cp .env.example .env   <span class="c"># isi GEMINI_API_KEY</span>
+
+<span class="c"># tiap kali demo</span>
+npm start              <span class="c"># http://localhost:3000</span>
+npm run gemini:jinggo  <span class="c"># atau gemini:ngopi</span></code></pre>
+    </section>
+  </main>
+
+  <footer class="kaki">
+    <div class="kredit">
+      <span class="avatar" aria-hidden="true">SG</span>
+      <p>
+        Dibuat oleh <a href="https://sandhikagalih.id" target="_blank" rel="noopener">Sandhika Galih</a> untuk DevFest 2026.
+        Mau belajar lebih dalam? Mampir ke <a href="https://wpucourse.id" target="_blank" rel="noopener">wpucourse.id</a>.
+        <span class="titikkoma">#janganlupatitikkoma</span>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

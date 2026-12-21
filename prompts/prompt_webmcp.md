@@ -23,3 +23,12 @@ Tambahkan WebMCP ke halaman ini.
 - "Ganti jadi matcha latte pakai oat milk, es dikit, whipped cream."
 - "Bikinin americano panas tanpa gula, terus checkout atas nama Dhika, catatan meja 7."
 - "Menu apa aja yang ada di sini? Rekomendasiin yang paling manis."
+
+## Prompt untuk mencoba demo Jinggo, Bli! (di extension Model Context Tool Inspector)
+
+- "Jinggo ayam satu, pedes level 4, gak pake mi, tambah kerupuk."
+- "Eh, sambalnya ganti matah aja, terus nasinya double."
+- "Aku vegetarian. Jinggo tanpa daging, sambal matah, makan di sini."
+- "Tanpa daging tapi tambah sate lilit ya." (agent akan ditolak oleh tool, lalu menjelaskan kenapa)
+- "Bikinin jinggo komplit extra ayam, terus checkout atas nama Komang, catatan meja 3."
+- "Menu apa aja yang ada di sini? Rekomendasiin yang paling pedas."
