@@ -2,12 +2,15 @@
   "mcpServers": {
     "ngopi-rek": {
       "command": "node",
-      "args": [
-        "mcp/ngopi-rek.js"
-      ],
-      "env": {
-        "NGOPI_API": "http://localhost:3000/ngopi-rek"
-      },
+      "args": ["mcp/ngopi-rek.js"],
+      "env": { "NGOPI_API": "http://localhost:3000/ngopi-rek" },
+      "timeout": 15000,
+      "trust": false
+    },
+    "jinggo-bli": {
+      "command": "node",
+      "args": ["mcp/jinggo-bli.js"],
+      "env": { "JINGGO_API": "http://localhost:3000/jinggo-bli" },
       "timeout": 15000,
       "trust": false
     }

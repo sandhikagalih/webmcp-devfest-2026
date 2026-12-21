@@ -11,6 +11,15 @@ const KASUS = [
     pesan: { name: "pesan_kopi", arguments: { nama: "Tes MCP", minuman: "kopi_susu", ukuran: "besar", level_gula: "less", topping: ["boba"] } },
     ditolak: [{ name: "pesan_kopi", arguments: { nama: "Tes", minuman: "teh_tarik" } }],
   },
+  {
+    nama: "Jinggo, Bli!",
+    server: "mcp/jinggo-bli.js",
+    pesan: { name: "pesan_jinggo", arguments: { nama: "Tes MCP", paket: "jinggo_ayam", level_pedas: 4, tanpa: ["mi_goreng"], tambahan: ["kerupuk"] } },
+    ditolak: [
+      { name: "pesan_jinggo", arguments: { nama: "Tes", paket: "nasi_padang" } },
+      { name: "pesan_jinggo", arguments: { nama: "Tes", paket: "jinggo_tanpa_daging", tambahan: ["sate_lilit"] } },
+    ],
+  },
 ];
 
 let gagal = false;

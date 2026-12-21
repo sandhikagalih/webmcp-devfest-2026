@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layar Dapur · Jinggo, Bli!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%83%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .antrian { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 8px 28px 28px; }
+    .order { animation: masuk 0.5s ease; }
+    .order h3 { margin: 0 0 6px; font-size: 22px; }
+    .order .resep { margin: 0 0 10px; }
+    .order .meta { font-family: var(--mono); font-size: 13px; color: var(--abu); margin: 0; }
+    .sumber-MCP { background: var(--pastel-biru); }
+    .sumber-WebMCP { background: var(--pastel-hijau); }
+    .sumber-Manual { background: var(--pastel-kuning); }
+    .kosong-info { padding: 40px 28px; font-family: var(--mono); color: var(--abu); }
+    @keyframes masuk { from { opacity: 0; transform: translateY(-16px) scale(0.97); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="kurung">{</span> Layar Dapur <span class="kurung">}</span></div>
+    <p class="tagline">// semua pesanan masuk ke sini, dari mana pun asalnya</p>
+    <div class="topbar-kanan">
+      <span class="pill" style="background:var(--pastel-biru)">via MCP · terminal</span>
+      <span class="pill" style="background:var(--pastel-hijau)">via WebMCP · browser</span>
+      <span class="pill" style="background:var(--pastel-kuning)">manual</span>
+      <button id="reset" class="pill" type="button">reset antrian</button>
+    </div>
+  </header>
+  <p id="info" class="kosong-info">$ belum ada pesanan…</p>
+  <main id="antrian" class="antrian"></main>
+
+  <script type="module">
+    import { rupiah } from "./menu.js";
+    const wadah = document.querySelector("#antrian");
+    const info = document.querySelector("#info");
+    const LABEL = { MCP: "via MCP · terminal", WebMCP: "via WebMCP · browser", Manual: "manual" };
+
+    function tampil(p) {
+      info.hidden = true;
+      const el = document.createElement("article");
+      el.className = `card order sumber-${p.sumber}`;
+      const jam = new Date(p.waktu).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      el.innerHTML = `<div class="label-card">#${p.id} · ${LABEL[p.sumber] || p.sumber}</div>
+        <h3></h3><p class="resep"></p><p class="meta"></p>`;
+      el.querySelector("h3").textContent = `${p.resep?.penyajian === "makan_di_sini" ? "🍽️" : "🍃"} ${p.nama}`;
+      el.querySelector(".resep").textContent = p.ringkasan;
+      el.querySelector(".meta").textContent = `${rupiah(p.harga)} · ${jam}${p.catatan ? " · " + p.catatan : ""}`;
+      wadah.prepend(el);
+    }
+
+    function kosongkan() { wadah.innerHTML = ""; info.hidden = false; }
+
+    async function mulai() {
+      try {
+        const res = await fetch("api/orders");
+        if (!res.ok) throw new Error();
+        (await res.json()).forEach(tampil);
+        const sumber = new EventSource("api/stream");
+        sumber.addEventListener("pesanan", (e) => tampil(JSON.parse(e.data)));
+        sumber.addEventListener("reset", kosongkan);
+        document.querySelector("#reset").onclick = () => fetch("api/orders", { method: "DELETE" });
+      } catch {
+        // Mode statis (tanpa server): baca pesanan dari localStorage
+        const baca = () => { kosongkan(); JSON.parse(localStorage.getItem("jinggo-bli-pesanan") || "[]").forEach(tampil); };
+        baca();
+        addEventListener("storage", (e) => e.key === "jinggo-bli-pesanan" && baca());
+        document.querySelector("#reset").onclick = () => { localStorage.removeItem("jinggo-bli-pesanan"); baca(); };
+      }
+    }
+    mulai();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jinggo, Bli! · Demo WebMCP — DevFest Bali 2026</title>
+  <meta name="description" content="Demo WebMCP oleh Sandhika Galih: AI agent meracik nasi jinggo 3D langsung di halaman. DevFest Bali 2026.">
+  <meta name="author" content="Sandhika Galih">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%83%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- three.js r170 disimpan di repo (public/vendor), dipakai bareng semua studi kasus -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three/build/three.module.min.js",
+        "three/addons/": "../vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- Opsional: token origin trial WebMCP untuk domain kamu (Chrome 149+), supaya jalan tanpa flag.
+  <meta http-equiv="origin-trial" content="TOKEN_KAMU_DI_SINI"> -->
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-kiri">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="kurung">{</span> Jinggo, Bli! <span class="kurung">}</span>
+        </div>
+        <span class="devfest-badge" title="Demo Intro to WebMCP di DevFest Bali 2026">
+          <span class="dots" aria-hidden="true">
+            <i class="dot-b"></i><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+          </span>
+          DevFest Bali 2026 · Demo WebMCP
+        </span>
+      </div>
+      <p class="tagline">
+        // nasi jinggo racikan agent, Bali style · dibuat oleh
+        <a href="https://sandhikagalih.id" target="_blank" rel="noopener" class="author-inline">Sandhika Galih</a>
+      </p>
+    </div>
+    <div class="topbar-kanan">
+      <a class="pill pill-link" href="../">← semua studi kasus</a>
+      <button type="button" id="tombol-sfx" class="pill pill-btn" aria-pressed="true" title="Nyalakan atau matikan efek suara">
+        <span class="sfx-ikon" aria-hidden="true">🔊</span> <span class="sfx-teks">SFX On</span>
+      </button>
+      <span id="status-webmcp" class="pill pill-abu">mengecek WebMCP…</span>
+      <a class="pill pill-link" href="dapur.html" target="_blank" rel="noopener">layar dapur ↗</a>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Daun & tampah -->
+    <section class="card card-daun" aria-live="polite">
+      <div class="label-card">daun.kamu</div>
+      <div class="panggung-header">
+        <span class="hint-3d" id="hint-3d">↻ Seret untuk putar 360° · Scroll untuk zoom</span>
+        <span class="badge-agent-aktif" id="badge-agent-aktif" hidden>✨ AI Agent sedang meracik…</span>
+      </div>
+
+      <div class="panggung" id="panggung">
+        <!-- Panggung Three.js 3D Stylized Toon -->
+        <div id="panggung-3d" class="panggung-3d" role="img" aria-label="Visualisasi nasi jinggo 3D interaktif di atas daun pisang"></div>
+
+        <!-- Floating callout lauk saat diracik -->
+        <div id="callout-container" class="callout-container" aria-hidden="true"></div>
+
+        <!-- Fallback 2D otomatis bila WebGL tidak tersedia -->
+        <div id="daun-2d" class="daun-2d kosong" aria-hidden="true">
+          <div class="nasi-2d"></div>
+          <ul id="lauk-2d" class="lauk-2d"></ul>
+        </div>
+      </div>
+
+      <div class="aksi-daun">
+        <button type="button" id="tombol-reset-kamera" class="pill pill-btn pill-aksi" title="Kembalikan posisi sudut pandang kamera 3D">
+          ⟲ Reset Sudut
+        </button>
+      </div>
+
+      <div class="info-daun">
+        <p id="ringkasan" class="ringkasan">Daun masih kosong</p>
+        <div class="harga-bar">
+          <p id="harga" class="harga">Rp0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Racik manual: website tetap bisa dipakai manusia tanpa agent -->
+    <section class="card card-racik">
+      <div class="label-card">racik.manual</div>
+      <div class="card-head-row">
+        <div>
+          <h2>Racik sendiri</h2>
+          <p class="sub">// agent pakai fungsi yang sama persis dengan tombol-tombol ini</p>
+        </div>
+        <button type="button" id="tombol-kosongkan" class="tombol tombol-garis tombol-kecil">↺ Kosongkan</button>
+      </div>
+
+      <!-- Kontrol visual interaktif (sinkron 2 arah dengan form di bawah) -->
+      <div id="racik-visual" class="racik-visual"></div>
+
+      <!-- Form native tetap dipertahankan utuh untuk sinkronisasi app.js & fallback -->
+      <form id="form-racik" class="racik">
+        <label>Paket
+          <select name="paket" id="pil-paket"><option value="">— pilih —</option></select>
+        </label>
+        <label>Porsi nasi <select name="porsi_nasi" id="pil-porsi_nasi"></select></label>
+        <label>Sambal <select name="sambal" id="pil-sambal"></select></label>
+        <label>Level pedas
+          <select name="level_pedas" id="pil-level_pedas">
+            <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </label>
+        <label>Penyajian <select name="penyajian" id="pil-penyajian"></select></label>
+        <fieldset class="topping" id="pil-tanpa"><legend>Tanpa (lauk yang tidak mau)</legend></fieldset>
+        <fieldset class="topping" id="pil-tambahan"><legend>Tambahan</legend></fieldset>
+      </form>
+    </section>
+
+    <!-- Checkout: contoh Declarative API (cukup atribut HTML) -->
+    <section class="card card-checkout">
+      <div class="label-card">checkout.form</div>
+      <h2>Checkout</h2>
+      <p class="sub">// form ini jadi tool cuma dengan 2 atribut: toolname &amp; tooldescription</p>
+      <form id="form-checkout"
+            toolname="checkout_pesanan"
+            tooldescription="Kirim pesanan jinggo atas nama pembeli. Racik dulu di daun dengan racik_jinggo. Pembeli yang menekan tombol Pesan untuk konfirmasi.">
+        <label>Nama pemesan
+          <input name="nama" required maxlength="40" autocomplete="off" placeholder="Contoh: Komang"
+                 toolparamdescription="Nama pembeli, ditulis di label bungkusan">
+        </label>
+        <label>Catatan (opsional)
+          <input name="catatan" maxlength="120" autocomplete="off" placeholder="Contoh: Meja 3, kerupuknya dipisah"
+                 toolparamdescription="Catatan untuk dapur, misalnya nomor meja">
+        </label>
+        <button type="submit" class="tombol tombol-utama">🍃 Pesan sekarang</button>
+      </form>
+      <p class="sub kecil">Agent boleh ngisi form ini, tapi yang klik <b>Pesan</b> tetap kamu.</p>
+    </section>
+
+    <!-- Log: biar audiens bisa lihat agent manggil tool apa -->
+    <section class="card card-log">
+      <div class="label-card">agent.log</div>
+      <ol id="log" class="log"><li class="log-info">$ menunggu agent… coba minta: "jinggo ayam, pedes level 4, gak pake mi, tambah kerupuk"</li></ol>
+    </section>
+  </main>
+
+  <footer class="kaki-wrapper">
+    <div class="card card-credit">
+      <div class="label-card">author.info</div>
+      <div class="credit-kiri">
+        <div class="credit-avatar" aria-hidden="true">SG</div>
+        <div>
+          <p class="credit-judul">
+            Dibuat oleh <strong>Sandhika Galih</strong> untuk Demo <strong>Intro to WebMCP</strong>
+          </p>
+          <p class="credit-sub">
+            GDG Bali · <b>DevFest Bali 2026</b> · <span class="tag-semicolon">#janganlupatitikkoma</span>
+          </p>
+        </div>
+      </div>
+      <div class="credit-links">
+        <a class="pill pill-link pill-social" href="https://sandhikagalih.id" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          sandhikagalih.id
+        </a>
+        <a class="pill pill-link pill-social pill-github" href="https://github.com/sandhikagalih" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          github.com/sandhikagalih
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script type="module" src="app.js"></script>
+  <script type="module" src="webmcp.js"></script>
+  <script type="module" src="sfx.js"></script>
+  <script type="module" src="ui-enhancer.js"></script>
+  <script type="module" src="panggung.js"></script>
+</body>
+</html>

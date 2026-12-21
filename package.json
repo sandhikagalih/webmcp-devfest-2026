@@ -7,7 +7,9 @@
     "start": "node server.js",
     "test": "node tests/mcp-client-test.js",
     "mcp:ngopi": "node mcp/ngopi-rek.js",
-    "gemini:ngopi": "gemini --allowed-mcp-server-names ngopi-rek"
+    "mcp:jinggo": "node mcp/jinggo-bli.js",
+    "gemini:ngopi": "gemini --allowed-mcp-server-names ngopi-rek",
+    "gemini:jinggo": "gemini --allowed-mcp-server-names jinggo-bli"
   },
   "author": "Sandhika Galih",
   "license": "MIT",

@@ -7,6 +7,7 @@ import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as ngopiRek from "./public/ngopi-rek/menu.js";
+import * as jinggoBli from "./public/jinggo-bli/menu.js";
 
 try {
   process.loadEnvFile?.(); // baca .env kalau ada (misalnya PORT)
@@ -15,6 +16,7 @@ try {
 // Daftar studi kasus: folder di public/ + menu & aturannya. Studi kasus baru cukup ditambah di sini.
 const KASUS = {
   "ngopi-rek": { nama: "Ngopi Rek!", ikon: "☕", menu: ngopiRek, wajib: "minuman", pesanWajib: "Minuman belum dipilih" },
+  "jinggo-bli": { nama: "Jinggo, Bli!", ikon: "🍃", menu: jinggoBli, wajib: "paket", pesanWajib: "Paket jinggo belum dipilih" },
 };
 for (const k of Object.values(KASUS)) {
   k.pesanan = [];
