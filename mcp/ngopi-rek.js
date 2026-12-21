@@ -5,9 +5,9 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { MENU, ringkasResep, hitungHarga, rupiah, gabungResep, RESEP_AWAL } from "../public/menu.js";
+import { MENU, ringkasResep, hitungHarga, rupiah, gabungResep, RESEP_AWAL } from "../public/ngopi-rek/menu.js";
 
-const API = process.env.NGOPI_API || "http://localhost:3000";
+const API = process.env.NGOPI_API || "http://localhost:3000/ngopi-rek";
 const pilihan = (kunci) => z.enum(Object.keys(MENU[kunci]));
 
 const server = new McpServer({ name: "ngopi-rek", version: "1.0.0" });

@@ -2,8 +2,12 @@
   "mcpServers": {
     "ngopi-rek": {
       "command": "node",
-      "args": ["mcp/server.js"],
-      "env": { "NGOPI_API": "http://localhost:3000" },
+      "args": [
+        "mcp/ngopi-rek.js"
+      ],
+      "env": {
+        "NGOPI_API": "http://localhost:3000/ngopi-rek"
+      },
       "timeout": 15000,
       "trust": false
     }

@@ -1,3 +1,7 @@
 node_modules/
 .DS_Store
 *.log
+
+# API key Gemini (AI Studio): salin .env.example jadi .env, jangan di-commit
+.env
+.gemini/.env

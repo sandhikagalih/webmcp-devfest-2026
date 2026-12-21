@@ -14,13 +14,13 @@ Demo ini menunjukkan satu kasus yang sama dengan dua cara:
 ## Isi repo
 
 ```
-public/
+public/ngopi-rek/
   index.html   ← halaman utama + form checkout (Declarative API: toolname & tooldescription)
   webmcp.js    ← daftar tool untuk agent (Imperative API: document.modelContext.registerTool)
   app.js       ← logika website (dipakai tombol manual DAN tool agent)
   menu.js      ← data menu, dipakai bareng oleh website & MCP server
   dapur.html   ← layar dapur: semua pesanan masuk ke sini
-mcp/server.js  ← MCP server dengan tool yang sama (pesan_kopi)
+mcp/ngopi-rek.js ← MCP server dengan tool yang sama (pesan_kopi)
 .gemini/settings.json ← konfigurasi MCP untuk Gemini CLI
 prompts/prompt_webmcp.md ← prompt siap pakai untuk AI coding assistant
 ```
@@ -34,7 +34,7 @@ npm install
 npm start
 ```
 
-Buka `http://localhost:3000` (website) dan `http://localhost:3000/dapur.html` (layar dapur).
+Buka `http://localhost:3000/ngopi-rek/` (website) dan `http://localhost:3000/ngopi-rek/dapur.html` (layar dapur).
 
 ### 1. Nyalakan WebMCP di Chrome
 

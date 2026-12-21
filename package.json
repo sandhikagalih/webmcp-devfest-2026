@@ -1,13 +1,13 @@
 {
-  "name": "ngopi-rek",
-  "version": "1.0.0",
-  "description": "Demo WebMCP vs MCP: racik es kopi bareng AI agent (DevFest Surabaya 2026)",
+  "name": "webmcp-devfest-2026",
+  "version": "2.0.0",
+  "description": "Studi kasus WebMCP vs MCP dari DevFest 2026: Ngopi Rek! (Surabaya) dan Jinggo, Bli! (Bali)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "demo": "node server.js",
-    "mcp": "node mcp/server.js",
-    "test": "node tests/mcp-client-test.js"
+    "test": "node tests/mcp-client-test.js",
+    "mcp:ngopi": "node mcp/ngopi-rek.js",
+    "gemini:ngopi": "gemini --allowed-mcp-server-names ngopi-rek"
   },
   "author": "Sandhika Galih",
   "license": "MIT",
